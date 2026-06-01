@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技信息聚合平台</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="top-bar">
+            <h1 class="app-title">科技信息聚合平台</h1>
+            <div class="top-actions">
+                <button id="btn-refresh" class="btn btn-primary">手动刷新</button>
+                <div class="interval-selector">
+                    <label>自动刷新间隔：</label>
+                    <select id="select-interval">
+                        <option value="15">15 分钟</option>
+                        <option value="30" selected>30 分钟</option>
+                        <option value="60">1 小时</option>
+                        <option value="120">2 小时</option>
+                        <option value="360">6 小时</option>
+                        <option value="720">12 小时</option>
+                        <option value="1440">24 小时</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- 筛选栏 -->
+        <section class="filter-bar">
+            <div class="filter-group">
+                <label>来源筛选：</label>
+                <select id="filter-source">
+                    <option value="">全部来源</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>类别筛选：</label>
+                <select id="filter-category">
+                    <option value="">全部类别</option>
+                    <option value="policy">政策信息</option>
+                    <option value="frontier">科技前沿</option>
+                    <option value="science">科技信息</option>
+                    <option value="popular">科普信息</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>关键词搜索：</label>
+                <input type="text" id="filter-keyword" placeholder="输入关键词搜索...">
+            </div>
+            <button id="btn-filter" class="btn btn-secondary">筛选</button>
+            <button id="btn-clear" class="btn btn-outline">清除</button>
+        </section>
+
+        <!-- 统计信息 -->
+        <section class="stats-bar">
+            <span>共 <strong id="stat-total">0</strong> 条信息</span>
+            <span class="stat-divider">|</span>
+            <span id="stat-sources">数据来源: --</span>
+        </section>
+
+        <!-- 导出 -->
+        <section class="export-bar">
+            <span>导出格式：</span>
+            <button class="btn btn-sm btn-export" data-fmt="csv">CSV</button>
+            <button class="btn btn-sm btn-export" data-fmt="excel">Excel</button>
+            <button class="btn btn-sm btn-export" data-fmt="json">JSON</button>
+        </section>
+
+        <!-- 文章列表 -->
+        <main class="article-list" id="article-list">
+            <div class="loading">加载中...</div>
+        </main>
+
+        <!-- 分页 -->
+        <footer class="pagination" id="pagination"></footer>
+
+        <!-- 状态提示 -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
