@@ -3,6 +3,7 @@
 """
 import os
 import logging
+import threading
 from flask import Flask, render_template
 from extensions import db
 from config import DATA_SOURCES, CATEGORY_MAP
@@ -17,7 +18,7 @@ logging.basicConfig(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.urandom(24)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", os.urandom(24).hex())
 app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{os.path.join(BASE_DIR, 'tech_aggregator.db')}"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
@@ -27,6 +28,23 @@ db.init_app(app)
 with app.app_context():
     from models import Article, ScrapeLog
     db.create_all()
+
+# Gunicorn 启动时也启动调度器（每个 worker 检查 leader 标记，仅第一个启动）
+_scheduler_started = False
+_scheduler_lock = threading.Lock()
+
+def _ensure_scheduler():
+    global _scheduler_started
+    with _scheduler_lock:
+        if not _scheduler_started:
+            from scheduler import start_scheduler
+            threading.Thread(target=lambda: start_scheduler(30), daemon=True).start()
+            _scheduler_started = True
+
+# 通过 before_request 延迟启动（兼容 gunicorn 多 worker）
+@app.before_request
+def _startup_scheduler():
+    _ensure_scheduler()
 
 # --- API 路由 ---
 @app.route("/api/sources")
@@ -188,12 +206,10 @@ def index():
 
 # --- 启动 ---
 if __name__ == "__main__":
-    import threading
     from scheduler import start_scheduler
-
     threading.Thread(target=lambda: start_scheduler(30), daemon=True).start()
 
-    port = 5000
+    port = int(os.environ.get("PORT", 5000))
     print(f"\n  科技信息聚合应用 已启动")
     print(f"  访问地址: http://localhost:{port}\n")
     app.run(host="0.0.0.0", port=port, debug=False, use_reloader=False)
