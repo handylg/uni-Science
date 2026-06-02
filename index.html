@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>科技信息聚合平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="top-bar">
+            <h1 class="app-title">科技信息聚合平台</h1>
+            <div class="top-actions">
+                <span class="update-time">数据更新时间：<strong id="update-time">--</strong></span>
+            </div>
+        </header>
+
+        <section class="filter-bar">
+            <div class="filter-group">
+                <label>来源筛选：</label>
+                <select id="filter-source">
+                    <option value="">全部来源</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>类别筛选：</label>
+                <select id="filter-category">
+                    <option value="">全部类别</option>
+                    <option value="policy">政策信息</option>
+                    <option value="frontier">科技前沿</option>
+                    <option value="science">科技信息</option>
+                    <option value="popular">科普信息</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>关键词搜索：</label>
+                <input type="text" id="filter-keyword" placeholder="输入关键词搜索...">
+            </div>
+            <button id="btn-filter" class="btn btn-secondary">筛选</button>
+            <button id="btn-clear" class="btn btn-outline">清除</button>
+        </section>
+
+        <section class="stats-bar">
+            <span>共 <strong id="stat-total">0</strong> 条信息</span>
+            <span class="stat-divider">|</span>
+            <span id="stat-sources">数据来源: --</span>
+        </section>
+
+        <section class="export-bar">
+            <span>导出格式：</span>
+            <button class="btn btn-sm btn-export" data-fmt="csv">CSV</button>
+            <button class="btn btn-sm btn-export" data-fmt="json">JSON</button>
+        </section>
+
+        <main class="article-list" id="article-list">
+            <div class="loading">加载中...</div>
+        </main>
+
+        <footer class="pagination" id="pagination"></footer>
+
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
